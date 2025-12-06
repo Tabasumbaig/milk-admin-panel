@@ -1,0 +1,368 @@
+/* ========== GLOBAL ========== */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #e7f4ff;          /* light blue background jaise app me */
+  --bg-soft: #ffffff;
+  --sidebar-bg: #f8fbff;
+  --border-subtle: #dbeafe;
+  --border-strong: #bfdbfe;
+  --primary: #1d75ff;     /* main blue button */
+  --primary-soft: #e0ecff;
+  --primary-dark: #1e40af;
+  --danger: #ef4444;
+  --danger-soft: #fee2e2;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+}
+
+/* body */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: var(--bg);
+  color: var(--text-main);
+}
+
+/* links */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ========== LOGIN PAGE ========== */
+
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(
+    180deg,
+    #dbeeff 0%,
+    #e7f4ff 45%,
+    #fdfdfd 100%
+  );
+}
+
+.login-box {
+  width: 360px;
+  background: #ffffff;
+  padding: 24px 22px 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(191, 219, 254, 0.9);
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
+}
+
+.login-box h2 {
+  margin-top: 0;
+  margin-bottom: 4px;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.login-box > p {
+  margin-top: 0;
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ========== INPUTS & BUTTONS ========== */
+
+.input {
+  width: 100%;
+  padding: 9px 11px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  color: var(--text-main);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.input::placeholder {
+  color: #9ca3af;
+}
+
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.25);
+}
+
+/* primary blue button like "Place Order" */
+.button {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #1d75ff, #2563eb);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.1s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.32);
+}
+
+.button:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+}
+
+.button.secondary {
+  background: #eef2ff;
+  color: #1e40af;
+  box-shadow: none;
+  border: 1px solid #e5e7eb;
+}
+
+.button.secondary:hover {
+  background: #e0e7ff;
+}
+
+.button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* error text */
+.error-text {
+  color: var(--danger);
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+
+/* ========== APP LAYOUT ========== */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ========== SIDEBAR (left nav) ========== */
+
+.sidebar {
+  width: 230px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border-subtle);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h2 {
+  margin-top: 0;
+  margin-bottom: 2px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.sidebar > p {
+  margin-top: 0;
+  margin-bottom: 18px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.sidebar li {
+  padding: 8px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.12s ease, color 0.12s ease, transform 0.06s ease;
+}
+
+.sidebar li:hover {
+  background: #ddeafe;
+  color: var(--primary-dark);
+}
+
+.sidebar li.active {
+  background: #dbeafe;
+  color: var(--primary-dark);
+  font-weight: 500;
+}
+
+/* ========== MAIN CONTENT ========== */
+
+.main-content {
+  flex: 1;
+  padding: 18px 22px 24px;
+}
+
+/* top blue bar feel like app header */
+.page-header {
+  background: #dbeeff;
+  border-radius: 16px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  border: 1px solid #bfdbfe;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* wrap page content in card-style container */
+.page-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 16px 16px 20px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+
+/* if you directly use h1 inside main-content */
+.main-content > h1 {
+  margin-top: 4px;
+  margin-bottom: 14px;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* top bar with logout */
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+/* ========== DASHBOARD CARDS (summary section) ========== */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.card {
+  background: #ffffff;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 18px rgba(148, 163, 184, 0.24);
+}
+
+.card h3 {
+  margin: 0 0 4px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.card p {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* ========== TABLES (like white cards) ========== */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 20px rgba(148, 163, 184, 0.18);
+}
+
+.table thead {
+  background: #f3f4ff;
+}
+
+.table th,
+.table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 12px;
+    overflow-x: auto;
+  }
+
+  .sidebar h2,
+  .sidebar > p {
+    display: none;
+  }
+
+  .sidebar ul {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+  }
+
+  .sidebar li {
+    white-space: nowrap;
+  }
+
+  .main-content {
+    padding: 14px 12px 20px;
+  }
+
+  .login-box {
+    width: 100%;
+    max-width: 380px;
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "admin": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "1234"
+    }
+  ],
+  "products": [
+    {
+      "id": "2",
+      "name": "Cow Milk",
+      "packaging": "1L",
+      "price": 55,
+      "type": "COW",
+      "outOfStock": false
+    },
+    {
+      "id": "3",
+      "name": "Buffalo Milk",
+      "packaging": "500ml",
+      "price": 40,
+      "type": "BUFFALO",
+      "outOfStock": false
+    },
+    {
+      "id": "4",
+      "name": "Buffalo Milk",
+      "packaging": "1L",
+      "price": 70,
+      "type": "BUFFALO",
+      "outOfStock": true
+    },
+    {
+      "id": "15bf",
+      "name": "Buffallo Milk",
+      "packaging": "500",
+      "price": 55,
+      "type": "BUFFALO",
+      "outOfStock": false
+    },
+    {
+      "id": "350d",
+      "name": "",
+      "packaging": "",
+      "price": 0,
+      "type": "COW",
+      "outOfStock": true
+    },
+    {
+      "id": "cba4",
+      "name": "",
+      "packaging": "",
+      "price": 0,
+      "type": "COW",
+      "outOfStock": false
+    },
+    {
+      "id": "fb75",
+      "name": "",
+      "packaging": "",
+      "price": 0,
+      "type": "COW",
+      "outOfStock": true
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "1",
+      "userName": "Aamir",
+      "productName": "Cow Milk 500ml",
+      "planType": "DAILY",
+      "unitsPerDay": 1,
+      "startDate": "2024-12-12",
+      "endDate": "2024-12-19"
+    },
+    {
+      "id": "2",
+      "userName": "Sana",
+      "productName": "Cow Milk 500ml",
+      "planType": "CUSTOM",
+      "days": [
+        "Wed",
+        "Thu",
+        "Sat"
+      ],
+      "startDate": "2024-12-25",
+      "endDate": "2024-12-31"
+    }
+  ],
+  "orders": [
+    {
+      "id": "o1",
+      "userName": "Aamir",
+      "date": "2024-12-12",
+      "slot": "MORNING",
+      "items": "Cow Milk 500ml x 1",
+      "totalAmount": 30,
+      "status": "PENDING"
+    },
+    {
+      "id": "o2",
+      "userName": "Sana",
+      "date": "2024-12-13",
+      "slot": "EVENING",
+      "items": "Buffalo Milk 1L x 1",
+      "totalAmount": 70,
+      "status": "DELIVERED"
+    }
+  ],
+  "payments": [
+    {
+      "id": "p1",
+      "userName": "Aamir",
+      "date": "2024-12-31",
+      "month": "2024-12",
+      "amount": 900,
+      "method": "UPI",
+      "status": "PAID"
+    },
+    {
+      "id": "p2",
+      "userName": "Sana",
+      "date": "2024-12-31",
+      "month": "2024-12",
+      "amount": 450,
+      "method": "CASH",
+      "status": "PENDING"
+    }
+  ],
+  "summary": {
+    "totalUsers": 12,
+    "activeSubscriptions": 8,
+    "todayOrders": 6,
+    "todayRevenue": 540
+  }
+}
